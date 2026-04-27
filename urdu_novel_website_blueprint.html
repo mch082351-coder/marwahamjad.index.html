@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ink:#0f0c08;--parchment:#faf6ef;--gold:#c9a227;--gold-light:#e8c84f;--crimson:#8b1a1a;
+--smoke:#2a2520;--ash:#6b6358;--cream:#f2ead8;--border:rgba(201,162,39,0.25);
+--card-bg:rgba(255,252,245,0.97);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--parchment);color:var(--ink);line-height:1.6;min-height:100vh}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:var(--ink);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);letter-spacing:1px}
+.nav-tabs{display:flex;gap:4px}
+.tab{padding:7px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.55);transition:all .2s;letter-spacing:0.4px}
+.tab:hover{color:var(--gold-light);background:rgba(201,162,39,0.1)}
+.tab.active{color:var(--gold);background:rgba(201,162,39,0.15);border:1px solid rgba(201,162,39,0.3)}
+
+/* PANELS */
+.panel{display:none;padding:24px 28px 40px;animation:fadeIn .3s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* TYPOGRAPHY */
+h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);margin-bottom:6px}
+h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--crimson);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:400;color:var(--smoke);margin-bottom:8px;font-style:italic}
+p{font-size:13.5px;color:var(--ash);line-height:1.75;margin-bottom:10px}
+.subtitle{font-size:13px;color:var(--ash);margin-bottom:24px;font-style:italic}
+
+/* CARDS */
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:14px;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);border-radius:3px 0 0 3px;opacity:0.7}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card-full{grid-column:1/-1}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;letter-spacing:0.5px;margin-bottom:8px}
+.badge-gold{background:rgba(201,162,39,0.15);color:#8a6c10;border:1px solid rgba(201,162,39,0.3)}
+.badge-crimson{background:rgba(139,26,26,0.12);color:var(--crimson);border:1px solid rgba(139,26,26,0.25)}
+.badge-smoke{background:rgba(42,37,32,0.08);color:var(--smoke);border:1px solid rgba(42,37,32,0.15)}
+
+/* SITEMAP */
+.sitemap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.site-node{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:all .22s}
+.site-node:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,162,39,0.15)}
+.site-node-icon{font-size:20px;margin-bottom:8px}
+.site-node h3{font-size:13px;font-family:'Playfair Display',serif;font-style:normal;font-weight:700;color:var(--ink);margin-bottom:5px}
+.site-node p{font-size:11.5px;margin:0;color:var(--ash)}
+
+/* HOMEPAGE MOCKUP */
+.mockup{background:var(--smoke);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
+.mockup-nav{background:rgba(0,0,0,0.6);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.07)}
+.mockup-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:13px}
+.mockup-links{display:flex;gap:12px}
+.mockup-link{font-size:10px;color:rgba(255,255,255,0.5)}
+.hero{background:linear-gradient(135deg,#1a0f06 0%,#2d1810 40%,#1a0a05 100%);padding:36px 24px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(201,162,39,0.12) 0%,transparent 65%)}
+.hero-tagline{font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:700;margin-bottom:6px;position:relative}
+.hero-sub{font-size:11px;color:rgba(255,255,255,0.55);margin-bottom:16px;letter-spacing:0.5px}
+.hero-cta{display:inline-block;background:var(--gold);color:var(--ink);font-size:11px;font-weight:600;padding:8px 20px;border-radius:6px;letter-spacing:0.5px}
+.section-label{padding:10px 16px 4px;font-size:10px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase}
+.novel-row{display:flex;gap:10px;padding:8px 16px 14px;overflow-x:auto}
+.novel-thumb{flex-shrink:0;width:70px}
+.novel-cover{height:100px;border-radius:6px;margin-bottom:5px;position:relative;overflow:hidden}
+.novel-title{font-size:9px;color:rgba(255,255,255,0.7);text-align:center;line-height:1.3}
+.cover-1{background:linear-gradient(160deg,#4a1010,#8b2020)}
+.cover-2{background:linear-gradient(160deg,#0f2a4a,#1a3d6b)}
+.cover-3{background:linear-gradient(160deg,#2a1a0f,#6b3a1a)}
+.cover-4{background:linear-gradient(160deg,#1a0f2a,#4a2a6b)}
+.cover-5{background:linear-gradient(160deg,#0f3a2a,#1a6b4a)}
+.cover-badge{position:absolute;top:4px;right:4px;background:var(--gold);border-radius:3px;padding:1px 4px;font-size:8px;font-weight:600;color:var(--ink)}
+.quote-banner{background:rgba(201,162,39,0.08);border-top:1px solid rgba(201,162,39,0.15);border-bottom:1px solid rgba(201,162,39,0.15);padding:14px 20px;text-align:center}
+.quote-text{font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:var(--gold-light)}
+
+/* READING PAGE MOCKUP */
+.reader-mock{background:#141010;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+.reader-top{background:rgba(0,0,0,0.6);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06)}
+.progress-bar{height:3px;background:rgba(255,255,255,0.1);position:relative}
+.progress-fill{height:100%;width:42%;background:var(--gold);border-radius:2px}
+.reader-body{padding:28px 32px;max-width:560px;margin:0 auto}
+.reader-chapter{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.reader-title{font-family:'Playfair Display',serif;font-size:16px;color:rgba(255,255,255,0.9);margin-bottom:20px;font-style:italic}
+.reader-text{font-size:12.5px;color:rgba(255,255,255,0.65);line-height:2;font-family:'Playfair Display',serif;font-weight:400}
+.reader-text em{color:var(--gold-light);font-style:normal}
+.reader-controls{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid rgba(255,255,255,0.06)}
+.reader-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:10px;padding:6px 14px;border-radius:6px;cursor:pointer}
+.reader-icons{display:flex;gap:10px}
+.icon-btn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.5);font-size:11px}
+
+/* MONETIZATION */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.price-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.price-card.featured{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,162,39,0.06),rgba(201,162,39,0.02))}
+.price-label{font-size:11px;font-weight:500;color:var(--ash);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px}
+.price-amount{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.price-period{font-size:10px;color:var(--ash)}
+.price-features{list-style:none;margin-top:12px;text-align:left}
+.price-features li{font-size:11px;color:var(--ash);padding:3px 0;display:flex;align-items:center;gap:6px}
+.price-features li::before{content:'✦';color:var(--gold);font-size:8px}
+.price-btn{display:block;margin-top:14px;background:var(--ink);color:#fff;font-size:11px;padding:8px;border-radius:6px;font-weight:500;border:none;cursor:pointer;width:100%}
+.price-card.featured .price-btn{background:var(--gold);color:var(--ink)}
+
+/* FLOW DIAGRAM */
+.flow{display:flex;flex-direction:column;gap:0;align-items:flex-start;padding-left:20px;border-left:2px solid var(--border)}
+.flow-step{position:relative;padding:10px 0 10px 20px;margin-left:-1px}
+.flow-step::before{content:'';position:absolute;left:-6px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--parchment)}
+.flow-step-title{font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:2px}
+.flow-step-desc{font-size:11.5px;color:var(--ash)}
+.flow-step.locked::before{background:var(--crimson)}
+
+/* STYLE GUIDE */
+.swatch-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.swatch{width:48px;height:48px;border-radius:8px;position:relative}
+.swatch-label{font-size:9px;color:var(--ash);text-align:center;margin-top:4px}
+.font-sample{margin-bottom:12px}
+.font-name{font-size:10px;color:var(--ash);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+.font-preview{font-size:18px;color:var(--ink)}
+.font-preview.serif{font-family:'Playfair Display',serif}
+
+/* BUILD PLAN */
+.step-num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:11px;font-weight:700;align-items:center;justify-content:center;flex-shrink:0;margin-right:10px}
+.build-step{display:flex;align-items:flex-start;margin-bottom:16px}
+.build-content h3{font-size:13px;font-family:'DM Sans',sans-serif;font-weight:500;font-style:normal;color:var(--ink);margin-bottom:4px}
+.build-content p{margin:0;font-size:12px}
+.platform-tabs{display:flex;gap:6px;margin-bottom:18px}
+.ptab{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--ash);transition:all .2s}
+.ptab.active{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+
+/* UX STRATEGY */
+.hook-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hook-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.hook-icon{font-size:18px;margin-bottom:8px}
+.hook-title{font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:5px}
+.hook-desc{font-size:11.5px;color:var(--ash);line-height:1.6}
+
+/* ADVANCED */
+.adv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.adv-card{background:var(--card-bg);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.adv-icon{font-size:24px;margin-bottom:8px}
+.adv-title{font-size:12px;font-weight:500;color:var(--ink);margin-bottom:5px}
+.adv-desc{font-size:11px;color:var(--ash);line-height:1.6}
+
+hr{border:none;border-top:1px solid var(--border);margin:20px 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">داستان — Daastan</div>
+  <div class="nav-tabs">
+    <button class="tab active" onclick="show('sitemap',this)">Sitemap</button>
+    <button class="tab" onclick="show('homepage',this)">Homepage</button>
+    <button class="tab" onclick="show('reading',this)">Reader</button>
+    <button class="tab" onclick="show('monetize',this)">Monetize</button>
+    <button class="tab" onclick="show('ux',this)">UX Strategy</button>
+    <button class="tab" onclick="show('style',this)">Style Guide</button>
+    <button class="tab" onclick="show('build',this)">Build Plan</button>
+    <button class="tab" onclick="show('advanced',this)">Advanced</button>
+  </div>
+</nav>
+
+<!-- SITEMAP -->
+<div class="panel active" id="sitemap">
+  <h1>Complete Sitemap</h1>
+  <p class="subtitle">Seven core pages — every one with a clear job to do.</p>
+  <div class="sitemap">
+
+    <div class="site-node" onclick="show('homepage',document.querySelector('.tab:nth-child(2)'))">
+      <div class="site-node-icon">🏠</div>
+      <h3>Homepage</h3>
+      <p>Cinematic landing page. Hero section, featured novel, trending books, quote banners. Converts visitors into readers in under 30 seconds.</p>
+      <div style="margin-top:8px"><span class="badge badge-gold">Entry Point</span></div>
+    </div>
+
+    <div class="site-node">
+      <div class="site-node-icon">📚</div>
+      <h3>Novel Library</h3>
+      <p>Netflix-style grid of all novels. Filter by genre, status (ongoing/complete), mood. Sorted by trending, newest, most-read. Search bar for Urdu titles.</p>
+      <div style="margin-top:8px"><span class="badge badge-smoke">Browse</span></div>
+    </div>
+
+    <div class="site-node">
+      <div class="site-node-icon">📖</div>
+      <h3>Individual Novel Page</h3>
+      <p>Novel's "movie poster" page. Cover art, synopsis, author note, chapter list (locked/unlocked), ratings, reader comments, read CTA button.</p>
+      <div style="margin-top:8px"><span class="badge badge-smoke">Conversion</span></div>
+    </div>
+
+    <div class="site-node" onclick="show('reading',document.querySelector('.tab:nth-child(3)'))">
+      <div class="site-node-icon">✍️</div>
+      <h3>Chapter Reading Page</h3>
+      <p>Immersive, distraction-free reading experience. Dark/light mode, progress bar, bookmark, next-chapter teaser at the end to drive compulsion.</p>
+      <div style="margin-top:8px"><span class="badge badge-gold">Core Experience</span></div>
+    </div>
+
+    <div class="site-node">
+      <div class="site-node-icon">🔑</div>
+      <h3>Login / Signup</h3>
+      <p>Minimal, elegant auth page. Email or Google login. When a locked chapter is clicked, reader is pushed here — moment of highest intent.</p>
+      <div style="margin-top:8px"><span class="badge badge-smoke">Auth</span></div>
+    </div>
+
+    <div class="site-node" onclick="show('monetize',document.querySelector('.tab:nth-child(4)'))">
+      <div class="site-node-icon">👑</div>
+      <h3>Premium Membership</h3>
+      <p>Three-tier pricing page. Free, Monthly, Annual plans. Shows exactly which novels and chapters unlock. Social proof, testimonials, urgency timers.</p>
+      <div style="margin-top:8px"><span class="badge badge-crimson">Revenue</span></div>
+    </div>
+
+    <div class="site-node" style="grid-column:span 2">
+      <div class="site-node-icon">🖊️</div>
+      <h3>About the Author</h3>
+      <p>Editorial-style page with author photo, writing journey, philosophy, and a personal note to readers. Builds the parasocial bond that keeps people subscribed. Includes a newsletter signup form and links to social media.</p>
+      <div style="margin-top:8px"><span class="badge badge-gold">Trust Builder</span></div>
+    </div>
+
+    <div class="site-node">
+      <div class="site-node-icon">👤</div>
+      <h3>Reader Dashboard</h3>
+      <p>Personal bookshelf: reading history, bookmarks, subscription status, notification preferences. Keeps readers anchored to the platform.</p>
+      <div style="margin-top:8px"><span class="badge badge-smoke">Retention</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- HOMEPAGE -->
+<div class="panel" id="homepage">
+  <h1>Homepage Design</h1>
+  <p class="subtitle">A cinematic scroll — dark, luxurious, emotionally charged from the first pixel.</p>
+
+  <div class="card-grid" style="margin-bottom:20px">
+    <div class="card">
+      <span class="badge badge-smoke">Section 1</span>
+      <h3>Hero — Full Viewport</h3>
+      <p>Deep charcoal/near-black background. A faint bokeh or calligraphy texture behind the text. Large serif Urdu-flavored tagline in gold. Subline in smaller muted white. Two CTAs: "Padhna Shuru Karo" (Start Reading) in gold and "Tamam Novels" (All Novels) as a ghost button. A slow cinematic scroll animation reveals a partial novel cover on the right — like a curtain lifting.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-gold">Section 2</span>
+      <h3>Featured Novel — Full Width</h3>
+      <p>Like a Netflix hero card. Left: Large book cover with a subtle glow/shadow. Right: Novel title in big Playfair serif, genre tag, short emotional 2-line hook (not synopsis — a feeling). Star rating, chapter count, "Chapter 1 se Shuru karo" CTA. Animated background gradient that slowly shifts matching the novel's mood color.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-smoke">Section 3</span>
+      <h3>Continue Reading Strip</h3>
+      <p>Only shows for logged-in users. Horizontal scroll of 3-4 novel cards with a progress bar on each cover. Chapter title and percentage complete shown. "Aage Parho →" link. If user is logged out, this section shows a soft "Sign in to save progress" prompt with a small illustration. Never empty-looking.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-smoke">Section 4</span>
+      <h3>Trending This Week</h3>
+      <p>Netflix-style horizontal scroll row. Novel covers as portrait cards (2:3 ratio). Hover reveals title + genre tag overlay. A thin gold "🔥 Trending" badge on the #1 novel. Numbers 1–6 shown. On mobile: swipeable carousel. This section refreshes weekly to create urgency and return visits.</p>
+    </div>
+    <div class="card card-full">
+      <span class="badge badge-gold">Section 5</span>
+      <h3>Emotional Quote Banner — Full Width</h3>
+      <p>Dark warm background (near-black with a coffee undertone). A short, devastating quote from one of the novels in large italic serif Urdu/Roman Urdu. Below it: "— Mohabbat ka Qaidi, Chapter 7" — attribution links to that chapter. This section rotates quotes automatically (with a soft crossfade). It's a gut-punch. Readers screenshot these. This is your viral content machine.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-crimson">Section 6</span>
+      <h3>Genre Shelves</h3>
+      <p>Row-per-genre: Ishq (Romance), Siyasat (Political), Jasoosi (Mystery), Mazahiya (Comedy). Each row has 5 covers + a "Sab Dekho" link. Swipeable on mobile. Visual rhythm similar to Kindle Unlimited browse but with cinematic poster-style covers.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-gold">Section 7</span>
+      <h3>Footer</h3>
+      <p>Dark background. Three columns: Quick Links, Author's social links, Newsletter signup ("Naya Chapter aaaye to email milegi"). Copyright + Instagram embed strip. A thin gold rule line as a decorative separator at the top of the footer. No clutter.</p>
+    </div>
+  </div>
+
+  <h2>Live Homepage Preview</h2>
+  <div class="mockup">
+    <div class="mockup-nav">
+      <div class="mockup-logo">داستان</div>
+      <div class="mockup-links">
+        <span class="mockup-link">Library</span>
+        <span class="mockup-link">Premium</span>
+        <span class="mockup-link" style="color:var(--gold)">Sign In</span>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="hero-tagline">جہاں الفاظ دل کو چھوتے ہیں</div>
+      <div class="hero-sub">Where words touch the heart — Original Urdu novels, chapter by chapter</div>
+      <div class="hero-cta">پڑھنا شروع کریں ✦ Start Reading</div>
+    </div>
+    <div class="section-label">✦ Featured This Week</div>
+    <div style="display:flex;gap:0;background:rgba(0,0,0,0.3);padding:14px 16px;align-items:center">
+      <div style="width:60px;height:86px;border-radius:6px;background:linear-gradient(160deg,#4a1010,#8b2020);flex-shrink:0;margin-right:14px;box-shadow:0 6px 20px rgba(0,0,0,0.5)"></div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;color:#fff;margin-bottom:3px">محبت کا قیدی</div>
+        <div style="font-size:9px;color:rgba(255,255,255,0.4);margin-bottom:6px">Ishq • 24 Chapters • Ongoing</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.6);font-style:italic;line-height:1.5;margin-bottom:8px">"Kuch dard itne khoobsurat hote hain ke tum unhe kho dena nahi chahte..."</div>
+        <div style="font-size:10px;background:var(--gold);color:var(--ink);display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600">Chapter 1 Parho →</div>
+      </div>
+    </div>
+    <div class="section-label">▶ Trending Novels</div>
+    <div class="novel-row">
+      <div class="novel-thumb"><div class="novel-cover cover-1"><span class="cover-badge">🔥1</span></div><div class="novel-title">محبت کا قیدی</div></div>
+      <div class="novel-thumb"><div class="novel-cover cover-2"></div><div class="novel-title">سیاہ روشنی</div></div>
+      <div class="novel-thumb"><div class="novel-cover cover-3"><span class="cover-badge" style="background:var(--crimson);color:#fff">👑</span></div><div class="novel-title">ریت کے محل</div></div>
+      <div class="novel-thumb"><div class="novel-cover cover-4"></div><div class="novel-title">آنسوؤں کا سفر</div></div>
+      <div class="novel-thumb"><div class="novel-cover cover-5"></div><div class="novel-title">گمشدہ راہیں</div></div>
+    </div>
+    <div class="quote-banner">
+      <div class="quote-text">"محبت وہ جنون ہے جو عقل کو غلام بنا لیتا ہے..."</div>
+      <div style="font-size:9px;color:rgba(255,255,255,0.3);margin-top:6px">— ریت کے محل، باب ۵</div>
+    </div>
+  </div>
+</div>
+
+<!-- READING EXPERIENCE -->
+<div class="panel" id="reading">
+  <h1>Chapter Reading Experience</h1>
+  <p class="subtitle">Distraction-free, cinematic, emotionally immersive — like reading by candlelight.</p>
+
+  <div class="card-grid" style="margin-bottom:20px">
+    <div class="card">
+      <span class="badge badge-gold">Typography</span>
+      <h3>Font Selection</h3>
+      <p><strong style="font-family:'Playfair Display',serif">Playfair Display</strong> for chapter titles and pull quotes. For Urdu text body: Noto Nastaliq Urdu (Google Fonts) — the most beautiful web-safe Urdu font, with authentic calligraphic proportions. Body size: 18–20px. Line height: 2.0–2.2 (Urdu needs generous spacing). Letter spacing: 0.02em. Right-to-left direction enforced on the main reading column.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-smoke">Modes</span>
+      <h3>Dark / Light / Sepia</h3>
+      <p>Three reading modes accessible from a floating toolbar. Dark: near-black (#141010) background with warm white (#f0ebe3) text — the default. Light: clean white with charcoal text. Sepia: parchment (#f5eed8) with dark brown text — the warmest, most book-like. Mode persists in localStorage. Toggle via a small sun/moon icon — no pop-up menus needed.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-smoke">Navigation</span>
+      <h3>Chapter Controls</h3>
+      <p>At the bottom of every chapter: a full-width "Agla Chapter Parho →" button in gold. Previous chapter is a ghost button left-aligned. On desktop: left/right arrow keys also work. A floating mini progress pill always visible at the bottom of viewport (e.g. "Chapter 7 of 24 • 42% complete"). Smooth scroll-to-top when switching chapters.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-gold">Engagement</span>
+      <h3>End-of-Chapter Hook</h3>
+      <p>The last thing a reader sees before the "Next Chapter" button: a teaser line — the first sentence of the next chapter, shown in muted italic text. This is the single most powerful tool for addiction. Below that, if the next chapter is locked: a soft premium upsell card appears instead of the teaser. Timing: the upsell appears at maximum emotional investment.</p>
+    </div>
+    <div class="card card-full">
+      <span class="badge badge-smoke">Features</span>
+      <h3>Bookmark, Progress & Focus Mode</h3>
+      <p>Bookmark icon (ribbon icon) in the floating toolbar — saves current scroll position. A "Reading Mode" toggle hides the entire UI leaving only text. Progress bar at the very top of the page (thin 3px gold line). Reading time estimate per chapter shown before chapter starts ("~12 min read"). All these save to user account when logged in, to localStorage when guest.</p>
+    </div>
+  </div>
+
+  <h2>Live Reader Preview</h2>
+  <div class="reader-mock">
+    <div class="reader-top">
+      <div style="font-size:10px;color:rgba(255,255,255,0.4)">محبت کا قیدی</div>
+      <div class="reader-icons">
+        <div class="icon-btn" title="Bookmark">🔖</div>
+        <div class="icon-btn" title="Font size">Aa</div>
+        <div class="icon-btn" title="Theme">☾</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div class="reader-body">
+      <div class="reader-chapter">باب ہفتم — Chapter Seven</div>
+      <div class="reader-title">"وہ آخری رات"</div>
+      <div class="reader-text">
+        بارش کی بوندیں کھڑکی کے شیشے پر گر رہی تھیں، جیسے کوئی اپنے آنسو چھپانے کی کوشش کر رہا ہو۔ <em>زارا</em> نے اپنے گھٹنے سینے سے لگائے اور سوچا — کیا محبت ہمیشہ اتنی ہی تکلیف دہ ہوتی ہے؟<br><br>
+        کمرے میں سناٹا تھا، مگر اس کے دل میں شور۔ اس نے <em>آدم</em> کا آخری پیغام دوبارہ پڑھا...
+      </div>
+      <div style="margin-top:20px;padding:14px;background:rgba(201,162,39,0.06);border-left:2px solid var(--gold);border-radius:0 6px 6px 0">
+        <div style="font-size:9px;color:rgba(255,255,255,0.3);margin-bottom:4px">NEXT CHAPTER PREVIEW</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45);font-style:italic;font-family:'Playfair Display',serif">"صبح کی پہلی کرن کے ساتھ آدم کا دروازے پر دستک دینا — اس نے سوچا بھی نہ تھا..."</div>
+      </div>
+    </div>
+    <div class="reader-controls">
+      <button class="reader-btn">← Pichla Chapter</button>
+      <div style="font-size:9px;color:rgba(255,255,255,0.3)">7 of 24 • 42%</div>
+      <button class="reader-btn" style="background:rgba(201,162,39,0.15);border-color:rgba(201,162,39,0.3);color:var(--gold-light)">Agla Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MONETIZATION -->
+<div class="panel" id="monetize">
+  <h1>Monetization System</h1>
+  <p class="subtitle">Convert emotion into revenue — at the exact moment readers are most hooked.</p>
+
+  <div class="pricing-grid" style="margin-bottom:24px">
+    <div class="price-card">
+      <div class="price-label">Mehman — Guest</div>
+      <div class="price-amount">Free</div>
+      <div class="price-period">Forever</div>
+      <ul class="price-features">
+        <li>First 5 chapters of every novel</li>
+        <li>1 complete short story/week</li>
+        <li>Browse full library</li>
+        <li>Save reading progress</li>
+      </ul>
+      <button class="price-btn" style="background:transparent;border:1px solid var(--border);color:var(--ink)">Shuru Karo</button>
+    </div>
+    <div class="price-card featured">
+      <div style="text-align:center;margin-bottom:8px"><span class="badge badge-gold">Most Popular</span></div>
+      <div class="price-label">Mehboob — Premium</div>
+      <div class="price-amount">₨499</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>All chapters, all novels</li>
+        <li>Early access (48hr before public)</li>
+        <li>Ad-free experience</li>
+        <li>Exclusive author updates</li>
+        <li>PDF download per chapter</li>
+      </ul>
+      <button class="price-btn">Premium Lo 👑</button>
+    </div>
+    <div class="price-card">
+      <div class="price-label">Ashiq — Annual</div>
+      <div class="price-amount">₨3,999</div>
+      <div class="price-period">per year — save 33%</div>
+      <ul class="price-features">
+        <li>Everything in Premium</li>
+        <li>Gold name badge on profile</li>
+        <li>Vote on future novel plots</li>
+        <li>Monthly author Q&A access</li>
+        <li>Exclusive bonus chapters</li>
+      </ul>
+      <button class="price-btn">Saal Bhar Saath</button>
+    </div>
+  </div>
+
+  <h2>User Flow — Free to Paid</h2>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-step-title">Visitor lands on homepage</div>
+      <div class="flow-step-desc">Sees cinematic hero, quote banner, trending novels. No login required yet.</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-title">Clicks a novel → reads Chapter 1–5 free</div>
+      <div class="flow-step-desc">Full reading experience, no friction. They fall in love with the story.</div>
+    </div>
+    <div class="flow-step locked">
+      <div class="flow-step-title" style="color:var(--crimson)">🔒 Chapter 6 is locked</div>
+      <div class="flow-step-desc">A blurred teaser of Chapter 6 is visible with "Yeh chapter sirf Premium readers ke liye hai." Soft premium card appears.</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-title">Reader clicks "Premium Lo" → Pricing page</div>
+      <div class="flow-step-desc">Sees all three tiers. Social proof: "12,000 readers already subscribed." A countdown timer: "Early access ends in 2 days."</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-title">Checkout via JazzCash / Easypaisa / Card</div>
+      <div class="flow-step-desc">One-page checkout. Pakistan-first payment methods. Instantly unlocked after payment.</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-title">Returns to Chapter 6 — now fully unlocked</div>
+      <div class="flow-step-desc">They continue the story. Email notification set for when Chapter 7 drops. Loop begins.</div>
+    </div>
+  </div>
+
+  <hr>
+  <h2>Early Access System</h2>
+  <div class="card">
+    <p>New chapters are published in three waves: <strong>Premium subscribers</strong> get access 48 hours early. <strong>Annual subscribers</strong> get access 72 hours early plus a bonus author's note on the chapter. <strong>Free readers</strong> get the chapter on the official release date. This creates a social status effect — premium readers discuss chapters while free readers wait. FOMO drives conversions more than any discount.</p>
+  </div>
+</div>
+
+<!-- UX STRATEGY -->
+<div class="panel" id="ux">
+  <h1>UX Addiction Strategy</h1>
+  <p class="subtitle">Make readers emotionally dependent on the platform — ethically.</p>
+
+  <h2>How to Hook Readers</h2>
+  <div class="hook-grid" style="margin-bottom:24px">
+    <div class="hook-card">
+      <div class="hook-icon">⛓️</div>
+      <div class="hook-title">Cliffhanger Architecture</div>
+      <div class="hook-desc">Every chapter must end mid-tension — never at a resolution. The platform UI supports this by showing the first line of the next chapter as a blurred teaser. This is the Netflix autoplay equivalent for reading.</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">🔔</div>
+      <div class="hook-title">Chapter Drop Notifications</div>
+      <div class="hook-desc">Email + push notification when a new chapter drops. Subject line: "باب ۸ آ گیا — آدم نے کیا کیا؟" (Chapter 8 is here — What did Adam do?) Curiosity-gap subject lines drive 45%+ open rates.</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">📊</div>
+      <div class="hook-title">Reading Streaks</div>
+      <div class="hook-desc">Track how many consecutive days someone reads. Show a subtle streak counter on the reader dashboard. "آپ کی 7 دن کی streak ہے 🔥" (You have a 7-day streak). Breaking a streak hurts — it's the Duolingo effect for novels.</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">💬</div>
+      <div class="hook-title">Chapter Comments</div>
+      <div class="hook-desc">Simple reaction + comment section at the end of each chapter. Readers leave emotional reactions ("Roo diya yaar 😭"). This creates community, social proof, and a reason to come back — to see what others said.</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">🗳️</div>
+      <div class="hook-title">Reader Voting</div>
+      <div class="hook-desc">Premium readers vote on story elements: "Kya Adam ko wapis aana chahiye?" (Should Adam return?) This creates ownership. When readers influence the story, they must read the outcome. Annual subscribers get extra votes.</div>
+    </div>
+    <div class="hook-card">
+      <div class="hook-icon">📅</div>
+      <div class="hook-title">Publishing Schedule Ritual</div>
+      <div class="hook-desc">Chapters drop on the same day every week — e.g. every Friday at 8pm. This creates appointment reading, like a TV show. Readers block the time. Anticipation is built. The ritual becomes part of their week.</div>
+    </div>
+  </div>
+
+  <h2>Building Emotional Connection</h2>
+  <div class="card">
+    <span class="badge badge-gold">Author Presence</span>
+    <h3>The Author is Part of the Experience</h3>
+    <p>Include short "Author's Note" at the beginning of each chapter — personal, vulnerable, behind-the-scenes. "Yeh chapter likhte waqt meri aankhein bhar aayi." (My eyes filled writing this chapter.) This makes the author a character. Readers feel they know them. This is the most powerful retention tool — you're not just selling a novel, you're selling a relationship.</p>
+  </div>
+  <div class="card">
+    <span class="badge badge-smoke">Return Visit Design</span>
+    <h3>Every Visit Should Feel Rewarding</h3>
+    <p>Returning users see a personalized homepage: "Khush Aamdeed wapis, Sana! Chapter 9 aapka intezaar kar raha hai." (Welcome back, Sana! Chapter 9 is waiting for you.) The homepage hero changes based on what they're currently reading. No two visits feel the same. This is the difference between a website and a destination.</p>
+  </div>
+</div>
+
+<!-- STYLE GUIDE -->
+<div class="panel" id="style">
+  <h1>Design Style Guide</h1>
+  <p class="subtitle">Luxury + mystery + Mughal-inspired warmth. Like a lantern-lit library at midnight.</p>
+
+  <h2>Color Palette</h2>
+  <div class="swatch-row">
+    <div>
+      <div class="swatch" style="background:#0f0c08"></div>
+      <div class="swatch-label">Raat<br>#0f0c08</div>
+    </div>
+    <div>
+      <div class="swatch" style="background:#2a2520"></div>
+      <div class="swatch-label">Dhuaan<br>#2a2520</div>
+    </div>
+    <div>
+      <div class="swatch" style="background:#c9a227"></div>
+      <div class="swatch-label">Sona<br>#c9a227</div>
+    </div>
+    <div>
+      <div class="swatch" style="background:#8b1a1a"></div>
+      <div class="swatch-label">Lahu<br>#8b1a1a</div>
+    </div>
+    <div>
+      <div class="swatch" style="background:#faf6ef"></div>
+      <div class="swatch-label">Kagaz<br>#faf6ef</div>
+    </div>
+    <div>
+      <div class="swatch" style="background:#f5eed8;border:1px solid #e0d5b0"></div>
+      <div class="swatch-label">Sepia<br>#f5eed8</div>
+    </div>
+    <div>
+      <div class="swatch" style="background:#6b6358"></div>
+      <div class="swatch-label">Raakh<br>#6b6358</div>
+    </div>
+  </div>
+
+  <h2>Typography Pairings</h2>
+  <div class="card">
+    <div class="font-sample">
+      <div class="font-name">Display — Playfair Display (Serif)</div>
+      <div class="font-preview serif">Chapter Titles, Hero Headlines, Pull Quotes</div>
+    </div>
+    <div class="font-sample">
+      <div class="font-name">Body — DM Sans (Humanist)</div>
+      <div class="font-preview">Navigation, UI labels, descriptions, captions</div>
+    </div>
+    <div class="font-sample">
+      <div class="font-name">Urdu Body — Noto Nastaliq Urdu (Google Fonts)</div>
+      <div class="font-preview serif" style="font-size:22px;direction:rtl">محبت وہ جنون ہے</div>
+    </div>
+  </div>
+
+  <h2>UI Style Principles</h2>
+  <div class="card-grid">
+    <div class="card">
+      <span class="badge badge-gold">Principle 1</span>
+      <h3>Dark First, Light Optional</h3>
+      <p>The platform's identity is nighttime reading. Dark backgrounds with gold accents communicate luxury and intimacy. Light mode exists for readability preference only — it is never the "default" look in marketing materials.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-gold">Principle 2</span>
+      <h3>Gold as the Only Accent</h3>
+      <p>One accent color only: gold (#c9a227). Everything interactive — buttons, progress bars, links, icons — uses this single color. This creates instant visual hierarchy. Red (#8b1a1a) is used only for urgency: locked chapters, expiring offers.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-smoke">Principle 3</span>
+      <h3>Generous Whitespace in Text</h3>
+      <p>Reading requires calm. Line height minimum 2.0 for Urdu. Paragraph spacing: 1.5rem. No sidebar during reading. Maximum content width 660px to prevent eye fatigue. Every design decision in the reader serves one goal: disappear and let the words exist.</p>
+    </div>
+    <div class="card">
+      <span class="badge badge-smoke">Principle 4</span>
+      <h3>Motion is Emotion</h3>
+      <p>Use slow, cinematic transitions (400–600ms ease). No sharp jumps. Page transitions should feel like turning a page. Cover reveals should feel like curtains parting. The UI should feel alive — but never distracting. Motion serves the narrative.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BUILD PLAN -->
+<div class="panel" id="build">
+  <h1>No-Code Build Plan</h1>
+  <p class="subtitle">Step-by-step instructions. Pick your platform and follow exactly.</p>
+
+  <div class="platform-tabs">
+    <button class="ptab active" onclick="showPlatform('webflow',this)">Webflow (Recommended)</button>
+    <button class="ptab" onclick="showPlatform('wordpress',this)">WordPress</button>
+    <button class="ptab" onclick="showPlatform('wix',this)">Wix</button>
+  </div>
+
+  <div id="webflow-plan">
+    <div class="build-step"><div class="step-num">1</div><div class="build-content"><h3>Create a new Webflow project</h3><p>Go to webflow.com → New Project → Blank Site. Set site language to Urdu + English. In Project Settings → Fonts, add Playfair Display and Noto Nastaliq Urdu from Google Fonts.</p></div></div>
+    <div class="build-step"><div class="step-num">2</div><div class="build-content"><h3>Set global style tokens</h3><p>In the Designer, go to the Style Guide panel. Set global colors: Raat (#0f0c08), Sona (#c9a227), Lahu (#8b1a1a), Kagaz (#faf6ef). Set body font to DM Sans, H1–H3 to Playfair Display. These become your design system.</p></div></div>
+    <div class="build-step"><div class="step-num">3</div><div class="build-content"><h3>Build the Homepage sections</h3><p>Create each section as a Component: Hero, Featured Novel, Trending Row, Quote Banner, Footer. Use CSS Grid for the novel row. The hero background: add a Section, set BG color to Raat, add a Div with a slow CSS animation (scale 1.02 over 8s, keyframes in Custom Code).</p></div></div>
+    <div class="build-step"><div class="step-num">4</div><div class="build-content"><h3>Create the Novel CMS Collection</h3><p>CMS → New Collection → "Novels". Fields: Title (Text), Cover Image, Genre (Option), Synopsis (Rich Text), Status (Ongoing/Complete), Featured (Switch), Chapters (Number). Create a second Collection "Chapters" linked to Novels. Fields: Title, Chapter Number, Body (Rich Text), Is Premium (Switch), Release Date.</p></div></div>
+    <div class="build-step"><div class="step-num">5</div><div class="build-content"><h3>Build the Chapter Reading Template</h3><p>CMS → Create Template for "Chapters". Add a Progress Bar (div with width tied to scroll position via Webflow Interactions). Add Prev/Next chapter links using Collection List filtered by current novel. Body text div: set direction RTL for Urdu, font Noto Nastaliq Urdu, size 20px, line-height 2.2.</p></div></div>
+    <div class="build-step"><div class="step-num">6</div><div class="build-content"><h3>Add Memberstack for user accounts + premium</h3><p>Install Memberstack (memberstack.com) — the #1 Webflow membership tool. Create two plans: Free and Premium. In Memberstack, set which CMS pages require "Premium" plan. When a non-premium user clicks a locked chapter, Memberstack auto-redirects to the pricing page. Connect Stripe for Pakistan payments or add JazzCash via custom embed.</p></div></div>
+    <div class="build-step"><div class="step-num">7</div><div class="build-content"><h3>Set up email notifications (Mailchimp + Zapier)</h3><p>Connect Mailchimp to Webflow via Zapier. Trigger: when a new Chapter CMS item is published → Zapier sends a Mailchimp campaign to your subscriber list with the chapter title and first line as preview text. This automates your marketing completely.</p></div></div>
+    <div class="build-step"><div class="step-num">8</div><div class="build-content"><h3>Publish + Connect custom domain</h3><p>Site Settings → Hosting → Add your domain (e.g. daastan.pk). Enable SSL. Publish. Submit sitemap to Google Search Console. Add Google Analytics 4 to track reading depth and conversion funnels.</p></div></div>
+  </div>
+
+  <div id="wordpress-plan" style="display:none">
+    <div class="build-step"><div class="step-num">1</div><div class="build-content"><h3>Hosting + WordPress install</h3><p>Get hosting from Hostinger or SiteGround (Pakistan-friendly). Install WordPress via 1-click installer. Use Cloudflare for CDN (free tier) — speeds up loading dramatically across Pakistan.</p></div></div>
+    <div class="build-step"><div class="step-num">2</div><div class="build-content"><h3>Install Divi or Elementor Pro theme builder</h3><p>Purchase Divi by Elegant Themes ($89/yr). Install and activate. Divi gives you a visual drag-drop builder. Import a dark/literary premade layout as a starting point, then customize with our color palette.</p></div></div>
+    <div class="build-step"><div class="step-num">3</div><div class="build-content"><h3>Install MemberPress for subscriptions</h3><p>MemberPress ($179/yr) handles user accounts, subscription plans, and content locking. Create two membership levels: Free and Premium. Set any post in the "Premium Chapters" category to require membership. MemberPress handles the paywall and redirects automatically.</p></div></div>
+    <div class="build-step"><div class="step-num">4</div><div class="build-content"><h3>Create Novel and Chapter custom post types</h3><p>Install the plugin "Custom Post Type UI" (free). Create post type "novel" and "chapter". Add a "chapter_number" and "is_premium" custom field via Advanced Custom Fields (free plugin). This becomes your novel database.</p></div></div>
+    <div class="build-step"><div class="step-num">5</div><div class="build-content"><h3>Design the Chapter reading page</h3><p>In Divi, build the Chapter template. Add a reading progress bar (plugin: Reading Progress Bar). Set the post body font to Noto Nastaliq Urdu via Google Fonts (add font via Divi Theme Options → Custom CSS). Add prev/next navigation using the plugin "WP Post Navigation".</p></div></div>
+  </div>
+
+  <div id="wix-plan" style="display:none">
+    <div class="build-step"><div class="step-num">1</div><div class="build-content"><h3>Create Wix site with a blank template</h3><p>Start at wix.com → Create New Site → Blank Template (don't use AI builder — we want full control). Upgrade to Wix Core plan minimum for custom domain. Enable Wix Velo (developer mode) for advanced functionality.</p></div></div>
+    <div class="build-step"><div class="step-num">2</div><div class="build-content"><h3>Build CMS database for novels and chapters</h3><p>Wix CMS → Create Collection "Novels" and "Chapters". Link them via a reference field. This is Wix's equivalent of a database. Add all the fields described above. Create dynamic pages: /novel/{novel-slug} and /novel/{slug}/chapter/{num}</p></div></div>
+    <div class="build-step"><div class="step-num">3</div><div class="build-content"><h3>Add Wix Members + Pricing Plans</h3><p>Install Wix Members App (built-in) for user accounts. Install Wix Pricing Plans app for subscription management. Create Free and Premium plans. Use Wix Velo code to check member plan on chapter pages and show/hide content accordingly.</p></div></div>
+    <div class="build-step"><div class="step-num">4</div><div class="build-content"><h3>Design pages in Wix Editor</h3><p>Build each page using the editor. For the hero, add a full-screen section with dark background, add Text elements with Playfair Display font. Use Wix Animations panel for reveal effects. The reading page: single column, max-width 660px, large text, minimal distractions.</p></div></div>
+  </div>
+</div>
+
+<!-- ADVANCED -->
+<div class="panel" id="advanced">
+  <h1>Advanced Features</h1>
+  <p class="subtitle">Scale from 100 readers to 100,000 — the technical roadmap.</p>
+
+  <h2>Progressive Web App (PWA)</h2>
+  <div class="card" style="margin-bottom:20px">
+    <p>Convert your Webflow/WordPress site into an installable app without coding. In WordPress: install the plugin "Super PWA" (free). It adds a manifest.json and service worker automatically. Users who visit your site on mobile will see "Add to Home Screen" prompt after 30 seconds. On iOS Safari they can install it manually. On Android Chrome it's a full install dialog. Your readers get an app icon on their phone, offline reading for cached chapters, and push notifications — all without building a native app. Cost: $0.</p>
+  </div>
+
+  <h2>Push Notifications for New Chapters</h2>
+  <div class="card" style="margin-bottom:20px">
+    <p>Use OneSignal (free up to 10,000 subscribers). Install the OneSignal WordPress plugin or add the JS snippet to Webflow. When a new chapter is published, trigger a push notification via Zapier: "نیا باب ۱۲ آ گیا! ابھی پڑھیں →" (New Chapter 12 is here! Read now →). Push notifications have 4–8x higher click rates than email. This is how you drive immediate traffic on chapter drop days.</p>
+  </div>
+
+  <h2>Scaling to Thousands of Users</h2>
+  <div class="adv-grid">
+    <div class="adv-card">
+      <div class="adv-icon">⚡</div>
+      <div class="adv-title">Performance</div>
+      <div class="adv-desc">Add Cloudflare CDN (free). Enable image compression. Lazy-load novel covers. Target: under 2s load time in Pakistan on 4G. Use WebP format for all cover images.</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">🔍</div>
+      <div class="adv-title">SEO for Urdu</div>
+      <div class="adv-desc">Every chapter page needs a unique title tag and meta description in both Urdu and Roman Urdu. This captures search traffic for novel titles. Target keywords: novel name + "online parho" or "free parho".</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">📱</div>
+      <div class="adv-title">Mobile First</div>
+      <div class="adv-desc">85%+ of Pakistani readers will be on mobile. Design for 390px viewport first. Test every page on low-end Android devices. Reading font size must be 18px minimum on mobile.</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">💳</div>
+      <div class="adv-title">Pakistan Payments</div>
+      <div class="adv-desc">Integrate JazzCash and Easypaisa alongside Stripe. Use Safepay (safepay.pk) — the best Pakistan-based payment gateway that supports all local methods plus international cards.</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">📈</div>
+      <div class="adv-title">Analytics</div>
+      <div class="adv-desc">Google Analytics 4 for traffic. Hotjar for scroll-depth and heatmaps. Track: average chapter completion rate, drop-off points, conversion from free to premium. Optimize monthly.</div>
+    </div>
+    <div class="adv-card">
+      <div class="adv-icon">🤝</div>
+      <div class="adv-title">Community Layer</div>
+      <div class="adv-desc">At 1,000+ readers, add a Discord server for premium members. This creates a community that market the platform for you — organic word of mouth in Pakistani literary circles.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, tabEl) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (tabEl) tabEl.classList.add('active');
+}
+
+function showPlatform(id, tabEl) {
+  ['webflow-plan','wordpress-plan','wix-plan'].forEach(p => {
+    const el = document.getElementById(p);
+    if (el) el.style.display = 'none';
+  });
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  const el = document.getElementById(id + '-plan');
+  if (el) el.style.display = 'block';
+  if (tabEl) tabEl.classList.add('active');
+}
+</script>
+</body>
+</html>
